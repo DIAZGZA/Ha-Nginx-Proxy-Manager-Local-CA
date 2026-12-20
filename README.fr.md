@@ -48,15 +48,19 @@ publics, Let's Encrypt fonctionne comme avant.
 C'est une app **distincte** dans Home Assistant : elle ne remplace ni ne met à
 jour une installation existante de Nginx Proxy Manager, et **les deux ne peuvent
 pas tourner en même temps** (ports 80, 81 et 443). Voir
-[Migration](./nginx-proxy-manager/README.md#migrating-from-the-original-app).
+[Migration](./nginx-proxy-manager/README.fr.md).
 
 ## Documentation
 
-- [Nginx Proxy Manager (Local CA)](./nginx-proxy-manager/README.md)
-- [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.md)
-- [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.md)
-- [NPM Export Import](./npm-export-import/README.md)
+- [Nginx Proxy Manager (Local CA)](./nginx-proxy-manager/README.fr.md)
+- [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.fr.md)
+- [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.fr.md)
+- [NPM Export Import](./npm-export-import/README.fr.md)
 
 ## Licence
 
 MIT — voir [LICENSE](./LICENSE)
+
+## Marques
+
+Le logo Let's Encrypt est une marque d'ISRG (Internet Security Research Group), utilisée ici uniquement pour indiquer la compatibilité ; ce projet n'est pas affilié à Let's Encrypt / ISRG.

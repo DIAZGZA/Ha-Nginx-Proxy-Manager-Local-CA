@@ -1,146 +1,132 @@
-# Nginx Proxy Manager
+# Nginx Proxy Manager (CA local)
 
-![Version][version-shield]
-![Project Stage][project-stage-shield]
-![Maintained][maintenance-shield]
+<p align="center"><img src="logo.png" alt="logo" width="560"></p>
 
-[![Community Forum][forum-shield]][forum]
+**🇪🇸 Español** · [🇬🇧 English](README.en.md) · [🇫🇷 Français](README.fr.md) · [🇮🇹 Italiano](README.it.md) · [🇩🇪 Deutsch](README.de.md) · [🇵🇹 Português](README.pt.md)
 
-Expose your services easily and securely with a beautiful web GUI for Nginx.
-This app (v0.5.0) runs the **latest upstream** [jc21/nginx-proxy-manager](https://github.com/NginxProxyManager/nginx-proxy-manager) image (currently v2.15.1).
+Expón tus servicios de forma fácil y segura con la bonita interfaz web de Nginx.
+Esta app ejecuta directamente la **imagen oficial** [jc21/nginx-proxy-manager](https://github.com/NginxProxyManager/nginx-proxy-manager).
 
-## Features
+## Características
 
-- Free SSL via Let's Encrypt (HTTP-01 and DNS-01 challenges)
-- Reverse proxy with custom locations, websocket support, and access lists
-- Redirect and 404 hosts
-- Beautiful web UI on port 81
+- SSL gratis con Let's Encrypt (desafíos HTTP-01 y DNS-01)
+- Proxy inverso con ubicaciones personalizadas, soporte websocket y listas de acceso
+- Hosts de redirección y de error 404
+- Interfaz web en el puerto 81
+- **CA local opcional** para dar HTTPS a los servicios de tu red (ver abajo)
 
-## Ports
+## Puertos
 
-| Port | Protocol | Description         |
-| ---- | -------- | ------------------- |
-| 80   | TCP      | HTTP proxy traffic  |
-| 81   | TCP      | Admin web UI        |
-| 443  | TCP      | HTTPS proxy traffic |
+| Puerto | Protocolo | Descripción             |
+| ------ | --------- | ----------------------- |
+| 80     | TCP       | Tráfico HTTP del proxy  |
+| 81     | TCP       | Interfaz de administración |
+| 443    | TCP       | Tráfico HTTPS del proxy |
 
-## Initial access
+## Primer acceso
 
-After the app starts, open the admin UI at `http://<your-ha-ip>:81` and follow
-the onboarding/login flow shown by the current upstream Nginx Proxy Manager
-release.
+Cuando arranque, abre la administración en `http://<ip-de-tu-ha>:81` y sigue el
+proceso de alta/inicio de sesión del Nginx Proxy Manager actual.
 
-## Data persistence
+## Persistencia de datos
 
-NPM's database and configuration are stored in the app's `/data` directory and
-persist across restarts and updates.
+La base de datos y la configuración de NPM se guardan en `/data` y se mantienen
+entre reinicios y actualizaciones.
 
-Let's Encrypt certificates are stored at `/ssl/nginxproxymanager` — HA's shared SSL
-directory. This means certificates issued by NPM are accessible to other HA apps
-that map the `ssl` volume (e.g. the HA core or other proxy apps). Certificate paths
-follow the standard Let's Encrypt layout:
+Los certificados de Let's Encrypt se guardan en `/ssl/nginxproxymanager` (el
+directorio SSL compartido de HA), accesibles para otras apps que mapeen `ssl`:
 
 ```text
 /ssl/nginxproxymanager/live/npm-1/fullchain.pem
 /ssl/nginxproxymanager/live/npm-1/privkey.pem
 ```
 
-## Local Certificate Authority (optional)
+## Autoridad de Certificación local (opcional)
 
-Gives HTTPS without browser warnings to services that only live on your LAN
-(`ha.casa.lan`, `192.168.1.10`…), where Let's Encrypt cannot help.
+Da **HTTPS sin avisos del navegador** a los servicios que solo viven en tu red
+(`ha.casa.lan`, `192.168.1.10`…), donde Let's Encrypt no llega.
 
-| Option | Description |
+| Opción | Descripción |
 | --- | --- |
-| `local_ca` | Enable the local CA (default `false`) |
-| `local_ca_name` | Name shown on the root certificate |
-| `local_ca_domains` | Names for the server certificate, e.g. `*.casa.lan`, `casa.lan` |
-| `local_ca_ips` | IP addresses for the server certificate |
-| `local_ca_cert_days` | Server certificate validity, max. 825 (Apple limit) |
-| `local_ca_constraint_domain` | Optional, e.g. `casa.lan`: limits the CA to it and private IPv4 (fixed at creation) |
-| `local_ca_npm_cert_id` | Optional. ID of an NPM custom certificate to keep updated |
+| `local_ca` | Activa la CA local (por defecto `false`) |
+| `local_ca_name` | Nombre que aparece en el certificado raíz |
+| `local_ca_domains` | Nombres del certificado de servidor, p. ej. `*.casa.lan`, `casa.lan` |
+| `local_ca_ips` | Direcciones IP del certificado de servidor |
+| `local_ca_cert_days` | Validez del certificado de servidor, máx. 825 (límite de Apple) |
+| `local_ca_constraint_domain` | Opcional, p. ej. `casa.lan`: limita la CA a él y a IPv4 privadas (fijo al crearla) |
+| `local_ca_npm_cert_id` | Opcional. ID de un certificado personalizado de NPM a mantener actualizado |
 
-On every start the app creates the CA once and issues or renews the server
-certificate (when it is missing, its names change, or it expires within 30 days).
-Files in `/ssl/local-ca` (reachable from the Samba or SSH apps):
+En cada arranque la app crea la CA una vez y emite o renueva el certificado de
+servidor (si falta, cambian sus nombres o caduca en menos de 30 días). Archivos
+en `/ssl/local-ca` (accesibles desde las apps de Samba o SSH):
 
-- `ca.crt` / `ca.cer` – root certificate to install on your devices (PEM / DER)
-- `server.crt` / `server.key` – certificate and key for NPM
-- `ca.key` – **keep private**: whoever has it can impersonate any site for your
-  devices. It is included in Home Assistant backups
+- `ca.crt` / `ca.cer` — certificado raíz para instalar en tus dispositivos (PEM / DER)
+- `server.crt` / `server.key` — certificado y clave para NPM
+- `ca.key` — **mantenla privada**: quien la tenga puede suplantar cualquier web
+  ante tus dispositivos. Se incluye en las copias de seguridad de Home Assistant
 
-### Using it in NPM
+### Usarlo en NPM
 
-1. In NPM, **SSL Certificates → Add SSL Certificate → Custom**, upload
-   `server.crt` as *Certificate* and `server.key` as *Certificate Key*.
-2. Note the certificate ID (shown in the URL or the certificate list) and set it
-   in `local_ca_npm_cert_id`. From then on, renewals are copied automatically
-   on restart.
-3. Pick that certificate in your proxy hosts.
+1. En NPM, **SSL Certificates → Add SSL Certificate → Custom**, sube `server.crt`
+   como *Certificate* y `server.key` como *Certificate Key*.
+2. Apunta el ID del certificado (en la URL o en la lista) y ponlo en
+   `local_ca_npm_cert_id`. Desde entonces, las renovaciones se copian solas al reiniciar.
+3. Elige ese certificado en tus hosts de proxy.
 
-### Trusting the CA on your devices
+### Confiar en la CA en tus dispositivos
 
-- **iPhone / iPad**: open `ca.crt` (AirDrop, Files or Safari), install the profile in
-  *Settings → Profile Downloaded*, then enable it in
-  *Settings → General → About → Certificate Trust Settings*.
-- **Android**: *Settings → Security → Encryption & credentials → Install a certificate
-  → CA certificate*. Since Android 7 only apps that opt in (Chrome, the Home Assistant
-  app…) trust user CAs.
-- **Windows**: double-click `ca.cer` → *Install certificate* →
-  *Trusted Root Certification Authorities*.
-- **macOS**: add `ca.crt` to the *System* keychain and set it to *Always Trust*.
+- **iPhone / iPad**: abre `ca.crt` (AirDrop, Archivos o Safari), instala el perfil en
+  *Ajustes → Perfil descargado* y actívalo en
+  *Ajustes → General → Información → Ajustes de confianza del certificado*.
+- **Android**: *Ajustes → Seguridad → Cifrado y credenciales → Instalar un certificado
+  → Certificado CA*. Desde Android 7, solo las apps que lo permiten (Chrome, la app de
+  Home Assistant…) confían en CA de usuario.
+- **Windows**: doble clic en `ca.cer` → *Instalar certificado* →
+  *Entidades de certificación raíz de confianza*.
+- **macOS**: añade `ca.crt` al llavero *Sistema* y ponlo en *Confiar siempre*.
 
-Your DNS (router or Home Assistant) must resolve those names to the NPM host.
+Tu DNS (router o Home Assistant) debe resolver esos nombres hacia el host de NPM.
 
-## Migrating from the original app
+> La CA local **no sirve** para dispositivos que no permiten instalar una CA propia
+> (p. ej. muchas Smart TV); para esos, usa un dominio público con Let's Encrypt.
 
-Home Assistant treats this as a different app with its own private data. Both share
-`/ssl/nginxproxymanager` for Let's Encrypt files, so do not set up the new one from
-scratch while the old certificates are there. The cleanest way is to clone the
-old app's data:
+## Migrar desde la app original
 
-1. Take a full Home Assistant backup.
-2. Add this repository and install the app, **without starting it**.
-3. Stop the old app and turn off its *Start on boot*.
-4. With *Advanced SSH & Web Terminal* (protection mode off), run, replacing the
-   slugs with the ones shown on each app's page:
+Home Assistant la trata como una app distinta con sus propios datos privados. Ambas
+comparten `/ssl/nginxproxymanager` para los archivos de Let's Encrypt, así que no la
+configures de cero mientras estén los certificados antiguos. Lo más limpio es clonar
+los datos de la app antigua:
 
-   ```sh
+1. Haz una copia de seguridad completa de Home Assistant.
+2. Añade este repositorio e instala la app, **sin arrancarla**.
+3. Detén la app antigua y quita su *Iniciar al arrancar*.
+4. Con *Advanced SSH & Web Terminal* (modo protección desactivado), ejecuta,
+   sustituyendo los slugs por los de la página de cada app:
+
+```sh
    docker run --rm -v /mnt/data/supervisor/addons/data:/d alpine sh -c \
      'rm -rf /d/NEW_SLUG/* && cp -a /d/OLD_SLUG/. /d/NEW_SLUG/'
    ```
 
-   Example: `OLD_SLUG` = `8b619a59_nginx-proxy-manager` (original app).
+   Ejemplo: `OLD_SLUG` = `8b619a59_nginx-proxy-manager` (app original).
 
-5. Start the new app and check hosts and certificates. When everything works,
-   uninstall the old app and turn protection mode back on.
+5. Arranca la nueva app y revisa hosts y certificados. Cuando todo funcione,
+   desinstala la antigua y vuelve a activar el modo protección.
 
-## Upgrading
+## Actualizar
 
-Update the app through the Home Assistant UI when a new version is published.
+Actualiza la app desde la interfaz de Home Assistant cuando se publique una versión
+nueva. Tus datos, configuración y certificados viven en `/data`, así que se mantienen.
+Tras actualizar, comprueba que: (1) la app arranca, (2) la administración responde en
+el puerto 81, y (3) siguen tus hosts, certificados y ajustes.
 
-Your Nginx Proxy Manager data, configuration, and certificates are stored under
-`/data`, so they persist across normal app upgrades and restarts.
+## Notas
 
-After upgrading, verify that:
+- Los puertos 80 y 443 deben estar libres en el host: desactiva el nginx integrado de HA si los ocupa.
+- Esta app **no** usa una imagen base de HA; usa la imagen oficial de NPM directamente.
 
-1. The app starts successfully.
-2. The admin UI is reachable on port 81.
-3. Existing proxy hosts, certificates, and settings are still present.
+## Créditos
 
-## Notes
-
-- Ports 80 and 443 must be free on the host — disable HA's built-in nginx if it occupies them.
-- This add-on does **not** use a HA base image; it uses the official NPM Docker image directly.
-
-## Logo
-
-The `icon.png` used by this add-on is the official Nginx Proxy Manager logo,
-sourced from the [NginxProxyManager/nginx-proxy-manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
-repository. All logo rights belong to the Nginx Proxy Manager contributors.
-
-[version-shield]: https://img.shields.io/badge/version-0.5.0-blue.svg
-[project-stage-shield]: https://img.shields.io/badge/project%20stage-experimental-yellow.svg
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
-[forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg
-[forum]: https://community.home-assistant.io
+Basado en [SlopSync-Labs/ha-app-nginx-proxy-manager](https://github.com/SlopSync-Labs/ha-app-nginx-proxy-manager) (licencia MIT) y
+ejecuta la imagen oficial [jc21/nginx-proxy-manager](https://github.com/NginxProxyManager/nginx-proxy-manager). El icono y el logo de
+este repositorio son propios de DIAZGZA. El logo de Let's Encrypt es una marca de ISRG (Internet Security Research Group), usada aquí solo para indicar compatibilidad; este proyecto no está afiliado a Let's Encrypt / ISRG.

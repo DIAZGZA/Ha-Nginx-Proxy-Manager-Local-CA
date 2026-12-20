@@ -1,40 +1,36 @@
 # Nginx Proxy Manager (beta) 🚀
 
-![Version][version-shield]
-![Project Stage][project-stage-shield]
+<p align="center"><img src="logo.png" alt="logo" width="560"></p>
 
-**Pre-release testing channel** — Get the latest features before stable release.
+**🇪🇸 Español** · [🇬🇧 English](README.en.md) · [🇫🇷 Français](README.fr.md) · [🇮🇹 Italiano](README.it.md) · [🇩🇪 Deutsch](README.de.md) · [🇵🇹 Português](README.pt.md)
 
-This is the **beta** variant of Nginx Proxy Manager, tracking the `beta` branch. It contains
-code that has passed initial testing and is ready for wider community evaluation.
+**Canal de pruebas (pre-lanzamiento)** — prueba las últimas novedades antes del lanzamiento estable.
 
-## ⚠️ Beta Channel Guidelines
+Es la variante **beta** de Nginx Proxy Manager, que sigue la rama `beta`. Contiene código que
+ya ha pasado las primeras pruebas y está listo para una evaluación más amplia de la comunidad.
 
-✅ **Good for:**
+## ⚠️ Pautas del canal beta
 
-- Early adopters testing new features
-- Developers and testers providing feedback
-- Non-production Home Assistant instances
+✅ **Bueno para:**
 
-❌ **Not recommended for:**
+- Usuarios que quieren probar novedades pronto
+- Desarrolladores y testers que dan su opinión
+- Instancias de Home Assistant que no son de producción
 
-- Critical production environments
-- Users requiring maximum stability
+❌ **No recomendado para:**
 
-## 🔄 How It Works
+- Entornos críticos de producción
+- Quien necesite la máxima estabilidad
 
-Beta builds trigger automatically when code is pushed to the `beta` branch, enabling rapid
-iteration and community feedback before stable release.
+## 🔄 Cómo funciona
 
-## 📢 Feedback & Reporting
+Las compilaciones beta se generan automáticamente al subir código a la rama `beta`, lo que
+permite iterar rápido y recibir opiniones de la comunidad antes del lanzamiento estable.
 
-Found a bug? Have suggestions? Open an issue on
-[GitHub](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/issues).
+## 📢 Comentarios y reportes
+
+¿Un fallo? ¿Sugerencias? Abre una incidencia en [GitHub](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/issues).
 
 ---
 
-For full documentation, see the
-[stable Nginx Proxy Manager app](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/tree/main/nginx-proxy-manager).
-
-[version-shield]: https://img.shields.io/badge/version-0.4.0-blue.svg
-[project-stage-shield]: https://img.shields.io/badge/channel-beta-orange.svg
+Para la documentación completa, consulta la [app estable Nginx Proxy Manager](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/tree/main/nginx-proxy-manager).

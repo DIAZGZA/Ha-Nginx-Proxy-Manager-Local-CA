@@ -46,7 +46,7 @@ de «no seguro»** —una vez instalas el **certificado raíz** de tu CA en tus 
 Es una app **independiente** en Home Assistant: no reemplaza ni actualiza una
 instalación existente de Nginx Proxy Manager, y **ambas no pueden ejecutarse a la
 vez** (puertos 80, 81 y 443). Consulta
-[Migración](./nginx-proxy-manager/README.md#migrating-from-the-original-app).
+[Migración](./nginx-proxy-manager/README.md).
 
 ## Documentación
 
@@ -58,3 +58,7 @@ vez** (puertos 80, 81 y 443). Consulta
 ## Licencia
 
 MIT — ver [LICENSE](./LICENSE)
+
+## Marcas
+
+El logo de Let's Encrypt es una marca de ISRG (Internet Security Research Group), usada aquí solo para indicar compatibilidad; este proyecto no está afiliado a Let's Encrypt / ISRG.

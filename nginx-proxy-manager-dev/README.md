@@ -1,50 +1,46 @@
 # Nginx Proxy Manager (dev) 🔬
 
-![Version][version-shield]
-![Project Stage][project-stage-shield]
+<p align="center"><img src="logo.png" alt="logo" width="560"></p>
 
-**Bleeding-edge development channel** — Cutting-edge features, daily builds.
+**🇪🇸 Español** · [🇬🇧 English](README.en.md) · [🇫🇷 Français](README.fr.md) · [🇮🇹 Italiano](README.it.md) · [🇩🇪 Deutsch](README.de.md) · [🇵🇹 Português](README.pt.md)
 
-This is the **dev** variant of Nginx Proxy Manager, tracking the `development` branch.
-It contains the latest in-progress work and is updated frequently.
+**Canal de desarrollo (puntera)** — funciones de última hora, compilaciones diarias.
 
-## ⚠️ Development Channel Guidelines
+Es la variante **dev** de Nginx Proxy Manager, que sigue la rama `development`. Contiene el
+trabajo más reciente en curso y se actualiza con frecuencia.
 
-⚡ **For:**
+## ⚠️ Pautas del canal de desarrollo
 
-- Developers and power users
-- Testing specific fixes in development
-- Contributing bug reports
+⚡ **Para:**
 
-🚫 **Not for:**
+- Desarrolladores y usuarios avanzados
+- Probar correcciones concretas en desarrollo
+- Contribuir con reportes de fallos
 
-- Production systems
-- Users expecting stability
-- Mission-critical deployments
+🚫 **No para:**
 
-## 🔄 Continuous Updates
+- Sistemas de producción
+- Quien espere estabilidad
+- Despliegues críticos
 
-Dev builds trigger on every push to `development`. Expect breaking changes, incomplete
-features, and frequent updates.
+## 🔄 Actualización continua
 
-## 🐛 Known Issues & Breaking Changes
+Las compilaciones dev se generan en cada subida a `development`. Espera cambios que rompen,
+funciones incompletas y actualizaciones frecuentes.
 
-Development builds may contain:
+## 🐛 Problemas conocidos y cambios que rompen
 
-- Incomplete features
-- Experimental APIs
-- Breaking changes
-- Performance issues
+Las compilaciones de desarrollo pueden contener:
 
-## 📋 Contributing
+- Funciones incompletas
+- APIs experimentales
+- Cambios que rompen compatibilidad
+- Problemas de rendimiento
 
-Test dev builds and report issues on
-[GitHub](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/issues).
+## 📋 Contribuir
+
+Prueba las compilaciones dev y reporta incidencias en [GitHub](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/issues).
 
 ---
 
-For stable versions and documentation, see the
-[main Nginx Proxy Manager app](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/tree/main/nginx-proxy-manager).
-
-[version-shield]: https://img.shields.io/badge/version-0.4.0-blue.svg
-[project-stage-shield]: https://img.shields.io/badge/channel-dev-red.svg
+Para versiones estables y documentación, consulta la [app principal Nginx Proxy Manager](https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/tree/main/nginx-proxy-manager).
