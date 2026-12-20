@@ -54,6 +54,7 @@ vez** (puertos 80, 81 y 443). Consulta
 - [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.md)
 - [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.md)
 - [NPM Export Import](./npm-export-import/README.md)
+- 📖 Manuales y ayuda → [DOCS.md](DOCS.md)
 
 ## Licencia
 

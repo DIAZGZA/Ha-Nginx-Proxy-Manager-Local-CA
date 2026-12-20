@@ -56,6 +56,7 @@ pas tourner en même temps** (ports 80, 81 et 443). Voir
 - [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.fr.md)
 - [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.fr.md)
 - [NPM Export Import](./npm-export-import/README.fr.md)
+- 📖 Manuels et aide → [DOCS.fr.md](DOCS.fr.md)
 
 ## Licence
 

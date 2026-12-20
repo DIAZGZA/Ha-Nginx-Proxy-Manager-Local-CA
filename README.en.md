@@ -53,6 +53,7 @@ existing Nginx Proxy Manager install, and **both cannot run at the same time**
 - [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.en.md)
 - [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.en.md)
 - [NPM Export Import](./npm-export-import/README.en.md)
+- 📖 Manuals and help → [DOCS.en.md](DOCS.en.md)
 
 ## License
 

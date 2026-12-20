@@ -55,6 +55,7 @@ mesmo tempo** (portas 80, 81 e 443). Vê
 - [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.pt.md)
 - [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.pt.md)
 - [NPM Export Import](./npm-export-import/README.pt.md)
+- 📖 Manuais e ajuda → [DOCS.pt.md](DOCS.pt.md)
 
 ## Licença
 

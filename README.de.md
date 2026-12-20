@@ -55,6 +55,7 @@ können nicht gleichzeitig laufen** (Ports 80, 81 und 443). Siehe
 - [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.de.md)
 - [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.de.md)
 - [NPM Export Import](./npm-export-import/README.de.md)
+- 📖 Handbücher und Hilfe → [DOCS.de.md](DOCS.de.md)
 
 ## Lizenz
 

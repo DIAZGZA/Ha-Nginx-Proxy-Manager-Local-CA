@@ -2,11 +2,20 @@
 
 [🇪🇸 Español](DOCS.md) · [🇬🇧 English](DOCS.en.md) · **🇫🇷 Français** · [🇮🇹 Italiano](DOCS.it.md) · [🇩🇪 Deutsch](DOCS.de.md) · [🇵🇹 Português](DOCS.pt.md)
 
-Guide des apps de ce dépôt. Chacune a son propre README traduit.
+Index des manuels, de l'aide et de la doc par app.
 
-- [Nginx Proxy Manager (Local CA) — app stable avec CA locale](./nginx-proxy-manager/README.fr.md)
-- [Nginx Proxy Manager (beta) — canal de test](./nginx-proxy-manager-beta/README.fr.md)
-- [Nginx Proxy Manager (dev) — canal de développement](./nginx-proxy-manager-dev/README.fr.md)
-- [NPM Export Import — sauvegarde et restaure ta configuration NPM](./npm-export-import/README.fr.md)
+## Manuels
+
+- [Manuel de la CA locale](./doc/ca-local.fr.md)
+- [Aide / FAQ](./doc/faq.fr.md)
+
+## Documentation par app
+
+- [Nginx Proxy Manager (CA locale)](./nginx-proxy-manager/DOCS.fr.md)
+- [Nginx Proxy Manager (beta)](./nginx-proxy-manager-beta/DOCS.fr.md)
+- [Nginx Proxy Manager (dev)](./nginx-proxy-manager-dev/DOCS.fr.md)
+- [NPM Export Import](./npm-export-import/DOCS.fr.md)
+
+---
 
 Retour au [README principal](./README.fr.md).
