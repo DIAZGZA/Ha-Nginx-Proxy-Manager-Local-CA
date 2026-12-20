@@ -31,7 +31,7 @@ an existing Nginx Proxy Manager app, and both cannot run at the same time
 - [Nginx Proxy Manager (Local CA)](./nginx-proxy-manager/README.md)
 - [Nginx Proxy Manager (Local CA, beta)](./nginx-proxy-manager-beta/README.md)
 - [Nginx Proxy Manager (Local CA, dev)](./nginx-proxy-manager-dev/README.md)
-- [NPM Export Import](./npm-export-import/README.md) (deprecated upstream, kept for migrations)
+- [NPM Export Import](./npm-export-import/README.md) (maintained in [its own repo](https://github.com/DIAZGZA/ha-app-npm-export-import))
 
 ## License
 

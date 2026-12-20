@@ -35,7 +35,7 @@ but will not receive future updates. You can keep both sources in HA — no need
 remove the old one immediately.
 
 > **💡 Before making any changes**, we recommend using the
-> [NPM Export Import](https://github.com/SlopSync-Labs/ha-app-npm-export-import) app
+> [NPM Export Import](https://github.com/DIAZGZA/ha-app-npm-export-import) app
 > to export and back up all your Nginx Proxy Manager host settings. If anything goes
 > sideways during migration, you can use it to fully reinstate your configuration.
 

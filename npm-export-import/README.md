@@ -4,7 +4,6 @@
 ![Maintained][maintenance-shield]
 
 [![Community Forum][forum-shield]][forum]
-[![Buy me a coffee][buymeacoffee-shield]][buymeacoffee]
 
 # NPM Export Import
 
@@ -116,5 +115,3 @@ Export files land in `/share/npm-export-import/` on the HA host, accessible via:
 [maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
 [forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg
 [forum]: https://community.home-assistant.io
-[buymeacoffee-shield]: https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg
-[buymeacoffee]: https://www.buymeacoffee.com/slopsynclabs

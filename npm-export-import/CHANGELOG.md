@@ -12,7 +12,7 @@ All notable changes to the NPM Export Import add-on will be documented here.
 > This entry won't be updated again, so go check it out.
 >
 > **Add the new source to your Home Assistant app store:**
-> **[https://github.com/SlopSync-Labs/ha-app-npm-export-import](https://github.com/SlopSync-Labs/ha-app-npm-export-import)**
+> **[https://github.com/DIAZGZA/ha-app-npm-export-import](https://github.com/DIAZGZA/ha-app-npm-export-import)**
 >
 > The new repo comes with stable, beta, and dev variants. Install **NPM Export Import**
 > from the new source, then uninstall this one when you're ready to cut over.
