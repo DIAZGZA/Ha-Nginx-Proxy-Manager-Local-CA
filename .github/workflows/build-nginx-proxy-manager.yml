@@ -53,8 +53,8 @@ jobs:
           platforms: ${{ matrix.platform }}
           push: true
           tags: |
-            ghcr.io/diazgza/ha-app-nginx-proxy-manager/${{ matrix.ha_arch }}-addon-nginx-proxy-manager:${{ steps.version.outputs.version }}
-            ghcr.io/diazgza/ha-app-nginx-proxy-manager/${{ matrix.ha_arch }}-addon-nginx-proxy-manager:latest
+            ghcr.io/diazgza/ha-nginx-proxy-manager-local-ca/${{ matrix.ha_arch }}-addon-nginx-proxy-manager:${{ steps.version.outputs.version }}
+            ghcr.io/diazgza/ha-nginx-proxy-manager-local-ca/${{ matrix.ha_arch }}-addon-nginx-proxy-manager:latest
           build-args: |
             BUILD_VERSION=${{ steps.version.outputs.version }}
             BUILD_ARCH=${{ matrix.ha_arch }}

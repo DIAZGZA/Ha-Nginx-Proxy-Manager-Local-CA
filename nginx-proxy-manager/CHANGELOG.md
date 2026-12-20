@@ -2,6 +2,22 @@
 
 All notable changes to the Nginx Proxy Manager app will be documented here.
 
+## [0.6.0] - 2026-12-20
+
+### Changed
+
+- **Rebranded the web UI** (port 81): the login logo, the header mark and the
+  browser-tab favicons are now this repository's own branding instead of the
+  upstream logo. The assets live in `frontend-brand/images/` and are copied over
+  `/app/frontend/images/` when the image is built. The app itself (jc21 Nginx
+  Proxy Manager) is unchanged.
+
+### Fixed
+
+- The build workflow now publishes the image to the path this add-on actually
+  pulls (`ghcr.io/diazgza/ha-nginx-proxy-manager-local-ca/...`); it previously
+  pushed to a different, outdated package path.
+
 ## [0.5.0] - 2026-12-20
 
 ### Added

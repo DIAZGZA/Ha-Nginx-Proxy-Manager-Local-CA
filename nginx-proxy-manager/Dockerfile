@@ -22,6 +22,12 @@ RUN rm -rf /etc/letsencrypt \
 COPY cont-init.d/ /etc/cont-init.d/
 RUN chmod +x /etc/cont-init.d/01-ha-setup.sh /etc/cont-init.d/02-local-ca.sh
 
+# Rebrand the NPM web UI (port 81): overwrite the frontend logos and favicons
+# with this repository's own branding. NPM's frontend references these as fixed
+# static paths under /app/frontend/images (logo-no-text.svg in the header,
+# logo-text-horizontal-grey.png on the login page, favicons in the browser tab).
+COPY frontend-brand/images/ /app/frontend/images/
+
 EXPOSE 80 81 443
 
 # Do NOT override ENTRYPOINT — s6-overlay (/init) must run as PID 1.
