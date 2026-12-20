@@ -1,6 +1,6 @@
 {
   "name": "Nginx Proxy Manager (Local CA)",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "image": "ghcr.io/diazgza/ha-nginx-proxy-manager-local-ca/{arch}-addon-nginx-proxy-manager",
   "slug": "nginx-proxy-manager",
   "description": "Includes an optional local Certificate Authority for LAN devices. Expose your services easily and securely with a beautiful GUI for Nginx. Tracks the latest upstream jc21/nginx-proxy-manager release. Report bugs, issues, or feature requests: https://github.com/DIAZGZA/Ha-Nginx-Proxy-Manager-Local-CA/issues",

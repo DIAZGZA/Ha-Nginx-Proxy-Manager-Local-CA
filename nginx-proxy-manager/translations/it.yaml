@@ -1,0 +1,26 @@
+configuration:
+  local_ca:
+    name: "Attiva la CA locale"
+    description: "Crea un'Autorità di Certificazione privata per dare HTTPS, senza avvisi del browser, ai servizi che vivono solo nella tua rete locale."
+  local_ca_name:
+    name: "Nome della CA"
+    description: "Nome mostrato sul certificato radice (es. \"Home Assistant Local CA\")."
+  local_ca_domains:
+    name: "Nomi (domini) del certificato"
+    description: "Nomi per il certificato server, es. *.casa.lan o casa.lan. Aggiungine uno per riga."
+  local_ca_ips:
+    name: "Indirizzi IP del certificato"
+    description: "IP privati per il certificato server, es. 192.168.1.10. Aggiungine uno per riga."
+  local_ca_cert_days:
+    name: "Validità del certificato (giorni)"
+    description: "Giorni di validità del certificato server. Massimo 825 (limite Apple)."
+  local_ca_constraint_domain:
+    name: "Limita la CA a un dominio"
+    description: "Opzionale. Se impostato (es. casa.lan), la CA può firmare solo quel dominio e gli IPv4 privati. Fissato alla creazione."
+  local_ca_npm_cert_id:
+    name: "ID del certificato NPM da aggiornare"
+    description: "Opzionale. ID del certificato \"Custom\" di NPM mantenuto sincronizzato a ogni riavvio. 0 = disattivato."
+network:
+  "80/tcp": "Traffico HTTP del proxy"
+  "81/tcp": "Interfaccia di amministrazione"
+  "443/tcp": "Traffico HTTPS del proxy"

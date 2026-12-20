@@ -2,6 +2,15 @@
 
 All notable changes to the Nginx Proxy Manager app will be documented here.
 
+## [0.6.1] - 2026-12-20
+
+### Added
+
+- **Localized configuration form**: the add-on options now show friendly names and
+  help text in the Home Assistant **Configuration** tab (Spanish, English, French,
+  Italian, German and Portuguese), via `translations/`. Includes descriptions for
+  the local-CA options and the 80/81/443 ports.
+
 ## [0.6.0] - 2026-12-20
 
 ### Changed
