@@ -2,6 +2,14 @@
 
 All notable changes to the Nginx Proxy Manager app will be documented here.
 
+## [0.6.2] - 2026-12-26
+
+### Changed
+
+- Bump upstream Nginx Proxy Manager to `2.17.1` (was `2.15.1`)
+
+---
+
 ## [0.6.1] - 2026-12-20
 
 ### Added
